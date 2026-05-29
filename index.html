@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小蔡同学文档｜校园文档与网页服务</title>
+<meta name="description" content="小蔡同学文档提供PPT美化、Word排版、学习计划网页、资料整理、网站制作等校园服务。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:#f5f8ff;color:#172033;line-height:1.75;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.hero{
+  min-height:760px;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(255,255,255,.32),transparent 28%),
+    radial-gradient(circle at 88% 22%,rgba(16,185,129,.18),transparent 24%),
+    linear-gradient(135deg,#2563eb,#1e40af 58%,#0f766e);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:680px;height:680px;border-radius:50%;
+  right:-240px;bottom:-280px;
+  background:rgba(255,255,255,.12);
+}
+.nav{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 20px;
+  position:relative;z-index:2;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px}
+.logo{width:48px;height:48px;border-radius:16px;background:white;color:#2563eb;display:grid;place-items:center;font-weight:900;font-size:25px;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.nav-links{display:flex;gap:18px;color:rgba(255,255,255,.88);font-weight:800}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:82px 20px 120px;
+  display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center;
+  position:relative;z-index:2;
+}
+.kicker{display:inline-flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-weight:900;margin-bottom:24px}
+h1{font-size:68px;line-height:1.08;letter-spacing:-2px;margin-bottom:22px}
+.hero-text p{font-size:20px;color:rgba(255,255,255,.88);max-width:640px;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 24px;font-weight:900;transition:.25s;box-shadow:0 14px 34px rgba(0,0,0,.14)}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:white;color:#1e40af}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:white}
+.hero-card{
+  background:rgba(255,255,255,.92);color:#172033;border-radius:34px;
+  padding:28px;box-shadow:0 28px 80px rgba(15,23,42,.22);
+  backdrop-filter:blur(12px);
+}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#f8fbff;border:1px solid #dbeafe;border-radius:20px;padding:18px}
+.stat b{display:block;color:#2563eb;font-size:32px}
+.stat span{color:#64748b;font-weight:800}
+.flow{margin-top:14px;background:#eff6ff;border-radius:22px;padding:18px;color:#1e3a8a;font-weight:800}
+.section{max-width:1180px;margin:0 auto;padding:72px 20px}
+.section-title{text-align:center;margin-bottom:34px}
+.section-title h2{font-size:38px;color:#1e3a8a;margin-bottom:10px}
+.section-title p{color:#64748b;font-size:18px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.service-card{
+  min-height:230px;background:white;border:1px solid #e0ebff;border-radius:26px;padding:24px;
+  box-shadow:0 12px 32px rgba(30,64,175,.08);display:flex;flex-direction:column;transition:.25s;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(30,64,175,.14)}
+.service-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.service-top h3{color:#1e3a8a;font-size:22px}
+.service-top span{white-space:nowrap;background:#eff6ff;color:#2563eb;border-radius:999px;padding:6px 10px;font-weight:900;font-size:14px}
+.service-card p{color:#475569;margin-bottom:16px}
+.tags{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tags em{font-style:normal;background:#f1f5f9;color:#2563eb;border-radius:999px;padding:4px 9px;font-size:13px;font-weight:800}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.case-card{background:white;border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(30,64,175,.08);border:1px solid #e0ebff}
+.case-card img{width:100%;height:260px;object-fit:cover;object-position:top;display:block;background:#eff6ff}
+.case-card div{padding:20px}
+.case-card h3{color:#1e3a8a;font-size:22px;margin-bottom:8px}
+.case-card p{color:#64748b}
+.case-placeholder{height:260px;display:grid;place-items:center;background:linear-gradient(135deg,#eff6ff,#f8fbff);color:#2563eb;font-weight:900;font-size:24px}
+.pricing-note{background:linear-gradient(135deg,#eff6ff,#f8fbff);border:1px solid #bfdbfe;border-radius:28px;padding:28px;text-align:center;color:#1e3a8a;font-size:18px;font-weight:800}
+.cta{max-width:1180px;margin:72px auto;padding:0 20px}
+.cta-box{background:linear-gradient(135deg,#2563eb,#1e40af);color:white;border-radius:34px;padding:44px;text-align:center;box-shadow:0 22px 60px rgba(30,64,175,.20)}
+.cta-box h2{font-size:38px;margin-bottom:12px}
+.cta-box p{color:rgba(255,255,255,.86);font-size:18px;margin-bottom:24px}
+.footer{text-align:center;color:#64748b;padding:34px 20px;border-top:1px solid #e2e8f0}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .hero-inner{grid-template-columns:1fr;padding-top:48px}
+  h1{font-size:46px}
+  .hero{min-height:auto}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav class="nav">
+    <div class="brand"><div class="logo">蔡</div><span>小蔡同学文档</span></div>
+    <div class="nav-links">
+      <a href="#services">服务</a>
+      <a href="#cases">案例</a>
+      <a href="#price">价格</a>
+      <a href="#contact">联系</a>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="kicker">学生友好 · 价格透明 · 沟通高效</span>
+      <h1>校园文档与网页服务</h1>
+      <p>提供 PPT 美化、Word 排版、实验报告与课程论文整理、学习计划网页、网站制作等轻量化服务。扫码即可查看案例和价目表。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://grh-52cx.onrender.com/#order">立即下单</a>
+        <a class="btn ghost" href="https://grh-52cx.onrender.com/track">查询订单</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stats">
+        <div class="stat"><b>6+</b><span>服务分类</span></div>
+        <div class="stat"><b>透明</b><span>起步报价</span></div>
+        <div class="stat"><b>支持</b><span>案例查看</span></div>
+        <div class="stat"><b>可查</b><span>订单进度</span></div>
+      </div>
+      <div class="flow">提交需求 → 支付定金 → 制作 → 补尾款 → 交付文件</div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="services">
+  <div class="section-title"><h2>服务项目</h2><p>常见大学生文档、汇报与轻量网页需求都可以沟通。</p></div>
+  <div class="services">
+    <article class="service-card">
+      <div class="service-top">
+        <h3>PPT美化</h3>
+        <span>3.9元起</span>
+      </div>
+      <p>适合课程汇报、小组展示、答辩展示，让页面更清楚、更正式。</p>
+      <div class="tags"><em>小组汇报</em><em>课程展示</em><em>封面设计</em></div>
+    </article>
+<article class="service-card">
+      <div class="service-top">
+        <h3>Word排版</h3>
+        <span>6.9元起</span>
+      </div>
+      <p>适合实验报告、课程论文、实习报告、普通作业格式整理。</p>
+      <div class="tags"><em>实验报告</em><em>课程论文</em><em>表格整理</em></div>
+    </article>
+<article class="service-card">
+      <div class="service-top">
+        <h3>学习计划网页</h3>
+        <span>19.9元起</span>
+      </div>
+      <p>适合期末复习计划、每日打卡、个人主页、接单展示页。</p>
+      <div class="tags"><em>网页制作</em><em>每日打卡</em><em>手机适配</em></div>
+    </article>
+<article class="service-card">
+      <div class="service-top">
+        <h3>课程资料整理</h3>
+        <span>6.9元起</span>
+      </div>
+      <p>适合知识点、公式、题型、课堂笔记、图片转文字等资料整理。</p>
+      <div class="tags"><em>知识点</em><em>公式</em><em>题型</em></div>
+    </article>
+<article class="service-card">
+      <div class="service-top">
+        <h3>网页二维码制作</h3>
+        <span>5.9元起</span>
+      </div>
+      <p>把网页链接做成可分享二维码海报，适合个人主页、课程表、接单介绍页。</p>
+      <div class="tags"><em>二维码</em><em>海报</em><em>个人页</em></div>
+    </article>
+<article class="service-card">
+      <div class="service-top">
+        <h3>网站制作</h3>
+        <span>49.9元起</span>
+      </div>
+      <p>适合个人主页、简历主页、社团招新页、接单展示页、小型订单后台等轻量级网站制作。</p>
+      <div class="tags"><em>个人主页</em><em>接单展示页</em><em>后台系统</em></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="cases">
+  <div class="section-title"><h2>案例展示</h2><p>以下为部分展示案例，更多细节可进入下单系统查看。</p></div>
+  <div class="cases">
+    <article class="case-card">
+      <img src="assets/swu-ppt-example.png" alt="西南大学主题PPT案例">
+      <div>
+        <h3>西南大学主题PPT案例</h3>
+        <p>校园主题单页展示，蓝绿配色，适合课程汇报与学校介绍。</p>
+      </div>
+    </article>
+<article class="case-card">
+      <img src="assets/study-web-exam-main.png" alt="期末复习计划网站">
+      <div>
+        <h3>期末复习计划网站</h3>
+        <p>多科复习、每日任务、进度展示，适合期末冲刺。</p>
+      </div>
+    </article>
+<article class="case-card">
+      <img src="assets/study-web-checkin-new.jpeg" alt="每日打卡网站案例">
+      <div>
+        <h3>每日打卡网站案例</h3>
+        <p>每日任务、完成率统计、灵活添加任务。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="price">
+  <div class="section-title"><h2>价格说明</h2><p>价格按页数、难度、截止时间和修改次数确定。</p></div>
+  <div class="pricing-note">
+    定金可抵扣尾款；订单完成后补齐尾款再交付文件。网站制作类服务不包含服务器、域名、数据库等第三方平台费用。
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta-box">
+    <h2>需要帮忙整理文档或做网页？</h2>
+    <p>点击下方按钮进入完整下单系统，提交需求后可生成专属订单进度链接。</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a class="btn primary" href="https://grh-52cx.onrender.com/#order">进入下单系统</a>
+      <a class="btn ghost" href="https://grh-52cx.onrender.com/track">查询订单进度</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>微信：17781762502 ｜ QQ：2241037918 ｜ 邮箱：2241037918@qq.com</p>
+  <p>© 2026 小蔡同学文档</p>
+</footer>
+</body>
+</html>
